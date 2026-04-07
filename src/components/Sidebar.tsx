@@ -1,51 +1,29 @@
 "use client";
 
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupItem,
+} from "@/components/ui/sidebar";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import clsx from "clsx";
 
-const menu = [
-  { name: "Dashboard", href: "/" },
-  { name: "Users", href: "/users" },
-  { name: "Devices", href: "/devices" },
-];
-
-export function Sidebar() {
-  const pathname = usePathname();
-
+export function AppSidebar() {
   return (
-    <aside className="w-64 h-screen bg-gray-900 text-white flex flex-col">
-      {/* Logo */}
-      <div className="h-16 flex items-center justify-center text-xl font-bold border-b border-gray-700">
-        Admin Panel
-      </div>
-
-      {/* Menu */}
-      <nav className="flex-1 p-4 space-y-2">
-        {menu.map((item) => {
-          const active = pathname === item.href;
-
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={clsx(
-                "block px-4 py-2 rounded-lg transition",
-                active
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-300 hover:bg-gray-800 hover:text-white"
-              )}
-            >
-              {item.name}
-            </Link>
-          );
-        })}
-      </nav>
-
-      {/* Footer */}
-      <div className="p-4 border-t border-gray-700 text-sm text-gray-400">
-        © 2026 Your App
-      </div>
-    </aside>
+    <Sidebar>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupItem>
+            <Link href="/">Dashboard</Link>
+          </SidebarGroupItem>
+          <SidebarGroupItem>
+            <Link href="/users">Users</Link>
+          </SidebarGroupItem>
+          <SidebarGroupItem>
+            <Link href="/devices">Devices</Link>
+          </SidebarGroupItem>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
   );
 }
