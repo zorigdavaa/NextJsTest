@@ -2,8 +2,9 @@ import React from 'react'
 
 const page = () => {
   return (
-    <div>Home</div>
-    
+    <div className="flex">
+      <div>Home</div>
+    </div>
   )
 }
 
